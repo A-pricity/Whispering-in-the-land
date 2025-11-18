@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>浏览器兼容性测试 - 诗词里的山河</title>
+  <style>
+    /* 重置样式 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: #f5f5f5;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .header {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      margin-bottom: 20px;
+    }
+
+    .test-section {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      margin-bottom: 20px;
+    }
+
+    .test-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      margin: 20px 0;
+    }
+
+    .test-card {
+      background: #f8f9fa;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid #e9ecef;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .flex-test {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      background: #e3f2fd;
+      border-radius: 4px;
+      margin: 10px 0;
+    }
+
+    .transform-test {
+      width: 100px;
+      height: 100px;
+      background: #4caf50;
+      border-radius: 50%;
+      transition: transform 0.3s ease;
+      margin: 10px auto;
+    }
+
+    .transform-test:hover {
+      transform: scale(1.1) rotate(10deg);
+    }
+
+    .css-variables-test {
+      --primary-color: #2196f3;
+      --spacing: 16px;
+      color: var(--primary-color);
+      padding: var(--spacing);
+      background: rgba(33, 150, 243, 0.1);
+      border-radius: 4px;
+    }
+
+    .feature-support {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .support-item {
+      padding: 10px;
+      border-radius: 4px;
+      text-align: center;
+    }
+
+    .supported {
+      background: #c8e6c9;
+      color: #2e7d32;
+    }
+
+    .not-supported {
+      background: #ffcdd2;
+      color: #c62828;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 10px;
+      }
+
+      .test-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-support {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1 class="gradient-text">浏览器兼容性测试</h1>
+      <p>测试诗词里的山河平台在不同浏览器中的兼容性</p>
+    </div>
+
+    <div class="test-section">
+      <h2>浏览器信息</h2>
+      <div id="browser-info">
+        <p><strong>用户代理:</strong> <span id="user-agent"></span></p>
+        <p><strong>浏览器:</strong> <span id="browser-name"></span></p>
+        <p><strong>版本:</strong> <span id="browser-version"></span></p>
+        <p><strong>操作系统:</strong> <span id="os"></span></p>
+        <p><strong>屏幕分辨率:</strong> <span id="screen-resolution"></span></p>
+        <p><strong>视口大小:</strong> <span id="viewport-size"></span></p>
+      </div>
+    </div>
+
+    <div class="test-section">
+      <h2>CSS特性支持测试</h2>
+      <div class="feature-support" id="css-features">
+        <!-- 将通过JavaScript填充 -->
+      </div>
+    </div>
+
+    <div class="test-section">
+      <h2>布局测试</h2>
+      <div class="test-grid">
+        <div class="test-card">
+          <h3>Flexbox测试</h3>
+          <div class="flex-test">
+            <span>左侧</span>
+            <span>右侧</span>
+          </div>
+        </div>
+        <div class="test-card">
+          <h3>Grid测试</h3>
+          <p>网格布局应该正确显示</p>
+        </div>
+        <div class="test-card">
+          <h3>CSS变量测试</h3>
+          <div class="css-variables-test">
+            使用CSS变量的样式
+          </div>
+        </div>
+        <div class="test-card">
+          <h3>变换测试</h3>
+          <div class="transform-test" title="悬停查看效果"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="test-section">
+      <h2>JavaScript API测试</h2>
+      <div id="js-api-results">
+        <!-- 将通过JavaScript填充 -->
+      </div>
+    </div>
+
+    <div class="test-section">
+      <h2>响应式测试</h2>
+      <p>请调整浏览器窗口大小测试响应式布局</p>
+      <div id="responsive-info">
+        <p>当前断点: <span id="current-breakpoint"></span></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 浏览器检测
+    function detectBrowser() {
+      const ua = navigator.userAgent;
+      document.getElementById('user-agent').textContent = ua;
+
+      let browserName = 'Unknown';
+      let browserVersion = 'Unknown';
+
+      if (ua.indexOf('Chrome') > -1 && ua.indexOf('Edge') === -1) {
+        browserName = 'Chrome';
+        browserVersion = ua.match(/Chrome\/(\d+)/)?.[1] || 'Unknown';
+      } else if (ua.indexOf('Firefox') > -1) {
+        browserName = 'Firefox';
+        browserVersion = ua.match(/Firefox\/(\d+)/)?.[1] || 'Unknown';
+      } else if (ua.indexOf('Safari') > -1 && ua.indexOf('Chrome') === -1) {
+        browserName = 'Safari';
+        browserVersion = ua.match(/Version\/(\d+)/)?.[1] || 'Unknown';
+      } else if (ua.indexOf('Edge') > -1) {
+        browserName = 'Edge';
+        browserVersion = ua.match(/Edge\/(\d+)/)?.[1] || 'Unknown';
+      }
+
+      document.getElementById('browser-name').textContent = browserName;
+      document.getElementById('browser-version').textContent = browserVersion;
+
+      // 操作系统检测
+      let os = 'Unknown';
+      if (ua.indexOf('Windows') > -1) os = 'Windows';
+      else if (ua.indexOf('Mac') > -1) os = 'macOS';
+      else if (ua.indexOf('Linux') > -1) os = 'Linux';
+      else if (ua.indexOf('Android') > -1) os = 'Android';
+      else if (ua.indexOf('iOS') > -1) os = 'iOS';
+
+      document.getElementById('os').textContent = os;
+      document.getElementById('screen-resolution').textContent =
+        `${screen.width}x${screen.height}`;
+
+      updateViewportSize();
+    }
+
+    // 更新视口大小
+    function updateViewportSize() {
+      document.getElementById('viewport-size').textContent =
+        `${window.innerWidth}x${window.innerHeight}`;
+
+      // 更新当前断点
+      let breakpoint = 'Desktop';
+      if (window.innerWidth < 768) breakpoint = 'Mobile';
+      else if (window.innerWidth < 1024) breakpoint = 'Tablet';
+
+      document.getElementById('current-breakpoint').textContent = breakpoint;
+    }
+
+    // CSS特性支持测试
+    function testCSSFeatures() {
+      const features = [
+        { name: 'CSS Grid', test: () => CSS.supports('display', 'grid') },
+        { name: 'Flexbox', test: () => CSS.supports('display', 'flex') },
+        { name: 'CSS Variables', test: () => CSS.supports('color', 'var(--test)') },
+        { name: 'CSS Transforms', test: () => CSS.supports('transform', 'scale(1)') },
+        { name: 'CSS Transitions', test: () => CSS.supports('transition', 'all 0.3s') },
+        { name: 'CSS Gradients', test: () => CSS.supports('background', 'linear-gradient(red, blue)') },
+        { name: 'Border Radius', test: () => CSS.supports('border-radius', '4px') },
+        { name: 'Box Shadow', test: () => CSS.supports('box-shadow', '0 0 10px black') },
+        { name: 'CSS Calc', test: () => CSS.supports('width', 'calc(100% - 10px)') },
+        { name: 'CSS Gap', test: () => CSS.supports('gap', '1rem') }
+      ];
+
+      const container = document.getElementById('css-features');
+      container.innerHTML = '';
+
+      features.forEach(feature => {
+        const div = document.createElement('div');
+        div.className = 'support-item';
+
+        let supported = false;
+        try {
+          supported = feature.test();
+        } catch (e) {
+          supported = false;
+        }
+
+        div.className += supported ? ' supported' : ' not-supported';
+        div.textContent = `${feature.name}: ${supported ? '支持' : '不支持'}`;
+        container.appendChild(div);
+      });
+    }
+
+    // JavaScript API测试
+    function testJSAPIs() {
+      const apis = [
+        { name: 'Fetch API', test: () => typeof fetch !== 'undefined' },
+        { name: 'Promise', test: () => typeof Promise !== 'undefined' },
+        {
+          name: 'Arrow Functions', test: () => {
+            try { eval('() => {}'); return true; } catch (e) { return false; }
+          }
+        },
+        {
+          name: 'const/let', test: () => {
+            try { eval('const x = 1; let y = 2;'); return true; } catch (e) { return false; }
+          }
+        },
+        {
+          name: 'Template Literals', test: () => {
+            try { eval('`template`'); return true; } catch (e) { return false; }
+          }
+        },
+        {
+          name: 'Destructuring', test: () => {
+            try { eval('const {a} = {a: 1};'); return true; } catch (e) { return false; }
+          }
+        },
+        {
+          name: 'Spread Operator', test: () => {
+            try { eval('[...[]];'); return true; } catch (e) { return false; }
+          }
+        },
+        { name: 'WebSocket', test: () => typeof WebSocket !== 'undefined' },
+        { name: 'Local Storage', test: () => typeof localStorage !== 'undefined' },
+        { name: 'Session Storage', test: () => typeof sessionStorage !== 'undefined' }
+      ];
+
+      const container = document.getElementById('js-api-results');
+      container.innerHTML = '';
+
+      const grid = document.createElement('div');
+      grid.className = 'feature-support';
+
+      apis.forEach(api => {
+        const div = document.createElement('div');
+        div.className = 'support-item';
+
+        const supported = api.test();
+        div.className += supported ? ' supported' : ' not-supported';
+        div.textContent = `${api.name}: ${supported ? '支持' : '不支持'}`;
+        grid.appendChild(div);
+      });
+
+      container.appendChild(grid);
+    }
+
+    // 初始化
+    document.addEventListener('DOMContentLoaded', function () {
+      detectBrowser();
+      testCSSFeatures();
+      testJSAPIs();
+    });
+
+    // 监听窗口大小变化
+    window.addEventListener('resize', updateViewportSize);
+
+    // 性能测试
+    function performanceTest() {
+      const start = performance.now();
+
+      // 模拟一些DOM操作
+      for (let i = 0; i < 1000; i++) {
+        const div = document.createElement('div');
+        div.textContent = `Test ${i}`;
+        document.body.appendChild(div);
+        document.body.removeChild(div);
+      }
+
+      const end = performance.now();
+      console.log(`性能测试完成，耗时: ${end - start}ms`);
+    }
+
+    // 添加性能测试按钮
+    setTimeout(() => {
+      const button = document.createElement('button');
+      button.textContent = '运行性能测试';
+      button.onclick = performanceTest;
+      button.style.cssText = `
+                padding: 10px 20px;
+                background: #2196f3;
+                color: white;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+                margin: 20px 0;
+            `;
+      document.querySelector('.container').appendChild(button);
+    }, 1000);
+  </script>
+</body>
+
+</html>

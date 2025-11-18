@@ -1,0 +1,543 @@
+{
+  "css": {
+    "App.vue": {},
+    "AchievementCard.vue": {
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀",
+      "transform": "⚠️ Transform 缺少 -webkit- 前缀",
+      "transition": "⚠️ Transition 缺少 -webkit- 前缀"
+    },
+    "AchievementUnlockAnimation.vue": {
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀",
+      "transform": "⚠️ Transform 缺少 -webkit- 前缀",
+      "transition": "⚠️ Transition 缺少 -webkit- 前缀"
+    },
+    "AvatarUpload.vue": {
+      "flexbox": "✅ Flexbox 有前缀支持",
+      "transform": "✅ Transform 有浏览器前缀",
+      "transition": "✅ Transition 有浏览器前缀"
+    },
+    "HelloWorld.vue": {},
+    "Layout.vue": {
+      "flexbox": "✅ Flexbox 有前缀支持",
+      "variables": "✅ CSS变量有回退值",
+      "transition": "⚠️ Transition 缺少 -webkit- 前缀"
+    },
+    "MarkdownEditor.vue": {
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀"
+    },
+    "MarkdownRenderer.vue": {},
+    "ExerciseSelector.vue": {
+      "grid": "⚠️ CSS Grid 缺少 -ms-grid 前缀",
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀",
+      "transition": "⚠️ Transition 缺少 -webkit- 前缀"
+    },
+    "style.css": {
+      "grid": "✅ CSS Grid 有前缀支持",
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀",
+      "variables": "✅ CSS变量有回退值",
+      "transition": "✅ Transition 有浏览器前缀"
+    },
+    "Achievements.vue": {
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀",
+      "variables": "✅ CSS变量有回退值",
+      "transform": "⚠️ Transform 缺少 -webkit- 前缀",
+      "transition": "⚠️ Transition 缺少 -webkit- 前缀"
+    },
+    "AchievementManagement.vue": {
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀"
+    },
+    "AdminPanel.vue": {},
+    "BasicDataManagement.vue": {
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀"
+    },
+    "SystemDashboard.vue": {
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀",
+      "transform": "⚠️ Transform 缺少 -webkit- 前缀",
+      "transition": "⚠️ Transition 缺少 -webkit- 前缀"
+    },
+    "UserManagement.vue": {
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀"
+    },
+    "AIGeneration.vue": {
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀",
+      "transform": "⚠️ Transform 缺少 -webkit- 前缀",
+      "transition": "⚠️ Transition 缺少 -webkit- 前缀"
+    },
+    "AITaskManager.vue": {
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀"
+    },
+    "CourseDesignGenerate.vue": {
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀"
+    },
+    "ExerciseGenerate.vue": {
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀"
+    },
+    "ExerciseList.vue": {
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀",
+      "transition": "⚠️ Transition 缺少 -webkit- 前缀"
+    },
+    "TeachingMaterialGenerate.vue": {
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀"
+    },
+    "TeachingMaterialList.vue": {
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀",
+      "variables": "✅ CSS变量有回退值"
+    },
+    "ApiKeys.vue": {
+      "grid": "⚠️ CSS Grid 缺少 -ms-grid 前缀",
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀",
+      "transition": "⚠️ Transition 缺少 -webkit- 前缀"
+    },
+    "Login.vue": {
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀",
+      "transition": "⚠️ Transition 缺少 -webkit- 前缀"
+    },
+    "Register.vue": {
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀",
+      "transition": "⚠️ Transition 缺少 -webkit- 前缀"
+    },
+    "ClassDetail.vue": {
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀"
+    },
+    "ClassList.vue": {
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀",
+      "variables": "✅ CSS变量有回退值",
+      "transform": "⚠️ Transform 缺少 -webkit- 前缀",
+      "transition": "⚠️ Transition 缺少 -webkit- 前缀"
+    },
+    "JoinClass.vue": {
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀",
+      "transform": "⚠️ Transform 缺少 -webkit- 前缀",
+      "transition": "⚠️ Transition 缺少 -webkit- 前缀"
+    },
+    "StudentPerformance.vue": {
+      "grid": "⚠️ CSS Grid 缺少 -ms-grid 前缀",
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀",
+      "transform": "⚠️ Transform 缺少 -webkit- 前缀",
+      "transition": "⚠️ Transition 缺少 -webkit- 前缀"
+    },
+    "Dashboard.vue": {},
+    "Home.vue": {},
+    "NotFound.vue": {
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀"
+    },
+    "PoetryDetail.vue": {
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀",
+      "transform": "⚠️ Transform 缺少 -webkit- 前缀",
+      "transition": "⚠️ Transition 缺少 -webkit- 前缀"
+    },
+    "PoetryForm.vue": {
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀"
+    },
+    "PoetryList.vue": {
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀",
+      "transform": "⚠️ Transform 缺少 -webkit- 前缀",
+      "transition": "⚠️ Transition 缺少 -webkit- 前缀"
+    },
+    "Profile.vue": {},
+    "QuizCreate.vue": {
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀"
+    },
+    "QuizEditor.vue": {
+      "grid": "⚠️ CSS Grid 缺少 -ms-grid 前缀",
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀",
+      "transition": "⚠️ Transition 缺少 -webkit- 前缀"
+    },
+    "QuizList.vue": {
+      "grid": "⚠️ CSS Grid 缺少 -ms-grid 前缀",
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀",
+      "transform": "⚠️ Transform 缺少 -webkit- 前缀",
+      "transition": "⚠️ Transition 缺少 -webkit- 前缀"
+    },
+    "QuizManagement.vue": {
+      "flexbox": "✅ Flexbox 有前缀支持"
+    },
+    "QuizResult.vue": {
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀",
+      "transition": "⚠️ Transition 缺少 -webkit- 前缀"
+    },
+    "QuizTaking.vue": {
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀",
+      "transition": "⚠️ Transition 缺少 -webkit- 前缀"
+    },
+    "WrongQuestions.vue": {
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀",
+      "transition": "⚠️ Transition 缺少 -webkit- 前缀"
+    },
+    "SyllabusDetail.vue": {
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀"
+    },
+    "SyllabusList.vue": {
+      "flexbox": "⚠️ Flexbox 缺少浏览器前缀"
+    }
+  },
+  "js": {
+    "App.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译"
+    },
+    "AchievementCard.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译"
+    },
+    "AchievementUnlockAnimation.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译"
+    },
+    "AvatarUpload.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "template literals": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译"
+    },
+    "HelloWorld.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译"
+    },
+    "Layout.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "template literals": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译",
+      "fetch API": "✅ 现代API使用"
+    },
+    "MarkdownEditor.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "spread operator": "⚠️ 使用现代语法，需要转译"
+    },
+    "MarkdownRenderer.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译"
+    },
+    "ExerciseSelector.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "template literals": "⚠️ 使用现代语法，需要转译",
+      "spread operator": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译",
+      "fetch API": "✅ 现代API使用",
+      "Promise API": "✅ 现代API使用"
+    },
+    "useApiKeyCheck.js": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "template literals": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译",
+      "Promise API": "✅ 现代API使用"
+    },
+    "main.js": {
+      "const/let": "⚠️ 使用现代语法，需要转译"
+    },
+    "index.js": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译"
+    },
+    "achievements.js": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "template literals": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译",
+      "fetch API": "✅ 现代API使用"
+    },
+    "aiTasks.js": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "destructuring": "⚠️ 使用现代语法，需要转译",
+      "spread operator": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译",
+      "fetch API": "✅ 现代API使用"
+    },
+    "app.js": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "spread operator": "⚠️ 使用现代语法，需要转译"
+    },
+    "auth.js": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "destructuring": "⚠️ 使用现代语法，需要转译",
+      "spread operator": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译",
+      "fetch API": "✅ 现代API使用",
+      "localStorage API": "✅ 现代API使用"
+    },
+    "api.js": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "template literals": "⚠️ 使用现代语法，需要转译",
+      "destructuring": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译",
+      "Promise API": "✅ 现代API使用"
+    },
+    "constants.js": {
+      "const/let": "⚠️ 使用现代语法，需要转译"
+    },
+    "helpers.js": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "template literals": "⚠️ 使用现代语法，需要转译",
+      "spread operator": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译"
+    },
+    "websocket.js": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "template literals": "⚠️ 使用现代语法，需要转译",
+      "destructuring": "⚠️ 使用现代语法，需要转译",
+      "spread operator": "⚠️ 使用现代语法，需要转译"
+    },
+    "Achievements.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "spread operator": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译",
+      "fetch API": "✅ 现代API使用",
+      "Promise API": "✅ 现代API使用"
+    },
+    "AchievementManagement.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "template literals": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译",
+      "fetch API": "✅ 现代API使用"
+    },
+    "AdminPanel.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译"
+    },
+    "BasicDataManagement.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "template literals": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译",
+      "fetch API": "✅ 现代API使用"
+    },
+    "SystemDashboard.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译",
+      "fetch API": "✅ 现代API使用"
+    },
+    "UserManagement.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "template literals": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译",
+      "fetch API": "✅ 现代API使用"
+    },
+    "AIGeneration.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译"
+    },
+    "AITaskManager.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "template literals": "⚠️ 使用现代语法，需要转译",
+      "destructuring": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译",
+      "fetch API": "✅ 现代API使用"
+    },
+    "CourseDesignGenerate.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "template literals": "⚠️ 使用现代语法，需要转译",
+      "destructuring": "⚠️ 使用现代语法，需要转译",
+      "spread operator": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译",
+      "fetch API": "✅ 现代API使用"
+    },
+    "ExerciseGenerate.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "template literals": "⚠️ 使用现代语法，需要转译",
+      "destructuring": "⚠️ 使用现代语法，需要转译",
+      "spread operator": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译",
+      "fetch API": "✅ 现代API使用"
+    },
+    "ExerciseList.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "template literals": "⚠️ 使用现代语法，需要转译",
+      "spread operator": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译",
+      "fetch API": "✅ 现代API使用",
+      "Promise API": "✅ 现代API使用"
+    },
+    "TeachingMaterialGenerate.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "template literals": "⚠️ 使用现代语法，需要转译",
+      "destructuring": "⚠️ 使用现代语法，需要转译",
+      "spread operator": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译",
+      "fetch API": "✅ 现代API使用"
+    },
+    "TeachingMaterialList.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "template literals": "⚠️ 使用现代语法，需要转译",
+      "destructuring": "⚠️ 使用现代语法，需要转译",
+      "spread operator": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译",
+      "fetch API": "✅ 现代API使用"
+    },
+    "ApiKeys.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "template literals": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译",
+      "fetch API": "✅ 现代API使用"
+    },
+    "Login.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译"
+    },
+    "Register.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "destructuring": "⚠️ 使用现代语法，需要转译",
+      "spread operator": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译"
+    },
+    "ClassDetail.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "template literals": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译",
+      "fetch API": "✅ 现代API使用"
+    },
+    "ClassList.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "template literals": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译",
+      "fetch API": "✅ 现代API使用"
+    },
+    "JoinClass.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "spread operator": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译",
+      "fetch API": "✅ 现代API使用"
+    },
+    "StudentPerformance.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "template literals": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译",
+      "fetch API": "✅ 现代API使用"
+    },
+    "Dashboard.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译"
+    },
+    "Home.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译"
+    },
+    "NotFound.vue": {},
+    "PoetryDetail.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "template literals": "⚠️ 使用现代语法，需要转译",
+      "spread operator": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译",
+      "fetch API": "✅ 现代API使用"
+    },
+    "PoetryForm.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "template literals": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译",
+      "fetch API": "✅ 现代API使用"
+    },
+    "PoetryList.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "template literals": "⚠️ 使用现代语法，需要转译",
+      "spread operator": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译",
+      "fetch API": "✅ 现代API使用"
+    },
+    "Profile.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "spread operator": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译"
+    },
+    "QuizCreate.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "template literals": "⚠️ 使用现代语法，需要转译",
+      "spread operator": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译",
+      "fetch API": "✅ 现代API使用"
+    },
+    "QuizEditor.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "template literals": "⚠️ 使用现代语法，需要转译",
+      "spread operator": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译",
+      "fetch API": "✅ 现代API使用"
+    },
+    "QuizList.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译",
+      "fetch API": "✅ 现代API使用"
+    },
+    "QuizManagement.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "template literals": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译",
+      "fetch API": "✅ 现代API使用"
+    },
+    "QuizResult.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "template literals": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译",
+      "fetch API": "✅ 现代API使用"
+    },
+    "QuizTaking.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "template literals": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译",
+      "fetch API": "✅ 现代API使用"
+    },
+    "WrongQuestions.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "template literals": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译",
+      "fetch API": "✅ 现代API使用"
+    },
+    "SyllabusDetail.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "template literals": "⚠️ 使用现代语法，需要转译",
+      "destructuring": "⚠️ 使用现代语法，需要转译",
+      "spread operator": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译",
+      "fetch API": "✅ 现代API使用"
+    },
+    "SyllabusList.vue": {
+      "const/let": "⚠️ 使用现代语法，需要转译",
+      "arrow functions": "⚠️ 使用现代语法，需要转译",
+      "template literals": "⚠️ 使用现代语法，需要转译",
+      "destructuring": "⚠️ 使用现代语法，需要转译",
+      "spread operator": "⚠️ 使用现代语法，需要转译",
+      "async/await": "⚠️ 使用现代语法，需要转译",
+      "fetch API": "✅ 现代API使用"
+    }
+  },
+  "build": {
+    "target": "✅ 构建目标配置正确",
+    "autoprefixer": "✅ Autoprefixer 已配置",
+    "dependencies": "✅ 兼容性依赖已安装"
+  },
+  "overall": "❌ 需要改进"
+}

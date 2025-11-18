@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>大纲保存测试</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+
+    .test-section {
+      margin: 20px 0;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      cursor: pointer;
+    }
+
+    .success {
+      color: green;
+    }
+
+    .error {
+      color: red;
+    }
+
+    pre {
+      background: #f5f5f5;
+      padding: 10px;
+      border-radius: 3px;
+      overflow-x: auto;
+    }
+
+    textarea {
+      width: 100%;
+      height: 150px;
+      padding: 10px;
+      font-family: monospace;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>大纲保存功能测试</h1>
+
+  <div class="test-section">
+    <h2>1. 配置</h2>
+    <label>
+      API 基础 URL:
+      <input type="text" id="apiUrl" value="http://localhost:8000/api/v1">
+    </label>
+    <label>
+      认证 Token:
+      <input type="text" id="token" placeholder="从浏览器 localStorage 中获取">
+    </label>
+    <label>
+      大纲 ID:
+      <input type="text" id="syllabusId" value="0374c4c5-ef49-4c1c-a5fc-f149d67f403b">
+    </label>
+    <button onclick="getTokenFromStorage()">从 localStorage 获取 Token</button>
+  </div>
+
+  <div class="test-section">
+    <h2>2. 测试 OPTIONS 请求</h2>
+    <button onclick="testOptions()">测试 OPTIONS</button>
+    <pre id="optionsResult">点击按钮测试...</pre>
+  </div>
+
+  <div class="test-section">
+    <h2>3. 测试 GET 请求（获取大纲）</h2>
+    <button onclick="testGet()">测试 GET</button>
+    <pre id="getResult">点击按钮测试...</pre>
+  </div>
+
+  <div class="test-section">
+    <h2>4. 测试 PATCH 请求（保存内容）</h2>
+    <label>
+      新内容:
+      <textarea id="newContent" placeholder="输入要保存的内容...">测试内容 - 修改时间: </textarea>
+    </label>
+    <button onclick="testPatch()">测试 PATCH</button>
+    <pre id="patchResult">点击按钮测试...</pre>
+  </div>
+
+  <div class="test-section">
+    <h2>5. 完整流程测试</h2>
+    <button onclick="testFullFlow()">运行完整测试</button>
+    <pre id="fullFlowResult">点击按钮测试...</pre>
+  </div>
+
+  <script>
+    function getTokenFromStorage() {
+      try {
+        const authData = localStorage.getItem('auth');
+        if (authData) {
+          const auth = JSON.parse(authData);
+          document.getElementById('token').value = auth.token || '';
+          alert('Token 已获取: ' + (auth.token ? '成功' : '失败'));
+        } else {
+          alert('未找到 auth 数据，请先登录系统');
+        }
+      } catch (error) {
+        alert('获取 Token 失败: ' + error.message);
+      }
+    }
+
+    async function testOptions() {
+      const apiUrl = document.getElementById('apiUrl').value;
+      const syllabusId = document.getElementById('syllabusId').value;
+      const resultEl = document.getElementById('optionsResult');
+
+      resultEl.textContent = '正在测试 OPTIONS 请求...';
+
+      try {
+        const response = await fetch(`${apiUrl}/syllabi/${syllabusId}`, {
+          method: 'OPTIONS',
+          headers: {
+            'Origin': window.location.origin,
+            'Access-Control-Request-Method': 'PATCH',
+            'Access-Control-Request-Headers': 'authorization,content-type'
+          }
+        });
+
+        const headers = {};
+        response.headers.forEach((value, key) => {
+          headers[key] = value;
+        });
+
+        resultEl.innerHTML = `<span class="success">✅ OPTIONS 请求成功</span>
+状态码: ${response.status}
+响应头:
+${JSON.stringify(headers, null, 2)}`;
+      } catch (error) {
+        resultEl.innerHTML = `<span class="error">❌ OPTIONS 请求失败</span>
+错误: ${error.message}`;
+      }
+    }
+
+    async function testGet() {
+      const apiUrl = document.getElementById('apiUrl').value;
+      const token = document.getElementById('token').value;
+      const syllabusId = document.getElementById('syllabusId').value;
+      const resultEl = document.getElementById('getResult');
+
+      if (!token) {
+        resultEl.innerHTML = '<span class="error">❌ 请先设置 Token</span>';
+        return;
+      }
+
+      resultEl.textContent = '正在测试 GET 请求...';
+
+      try {
+        const response = await fetch(`${apiUrl}/syllabi/${syllabusId}`, {
+          method: 'GET',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          }
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          resultEl.innerHTML = `<span class="success">✅ GET 请求成功</span>
+状态码: ${response.status}
+大纲标题: ${data.title}
+内容长度: ${data.original_content?.length || 0} 字符
+响应数据:
+${JSON.stringify(data, null, 2)}`;
+        } else {
+          resultEl.innerHTML = `<span class="error">❌ GET 请求失败</span>
+状态码: ${response.status}
+错误信息:
+${JSON.stringify(data, null, 2)}`;
+        }
+      } catch (error) {
+        resultEl.innerHTML = `<span class="error">❌ GET 请求失败</span>
+错误: ${error.message}`;
+      }
+    }
+
+    async function testPatch() {
+      const apiUrl = document.getElementById('apiUrl').value;
+      const token = document.getElementById('token').value;
+      const syllabusId = document.getElementById('syllabusId').value;
+      const newContent = document.getElementById('newContent').value + new Date().toISOString();
+      const resultEl = document.getElementById('patchResult');
+
+      if (!token) {
+        resultEl.innerHTML = '<span class="error">❌ 请先设置 Token</span>';
+        return;
+      }
+
+      resultEl.textContent = '正在测试 PATCH 请求...';
+
+      try {
+        const response = await fetch(`${apiUrl}/syllabi/${syllabusId}`, {
+          method: 'PATCH',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            original_content: newContent
+          })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          resultEl.innerHTML = `<span class="success">✅ PATCH 请求成功</span>
+状态码: ${response.status}
+消息: ${data.message || '保存成功'}
+响应数据:
+${JSON.stringify(data, null, 2)}`;
+        } else {
+          resultEl.innerHTML = `<span class="error">❌ PATCH 请求失败</span>
+状态码: ${response.status}
+错误信息:
+${JSON.stringify(data, null, 2)}`;
+        }
+      } catch (error) {
+        resultEl.innerHTML = `<span class="error">❌ PATCH 请求失败</span>
+错误: ${error.message}
+堆栈: ${error.stack}`;
+      }
+    }
+
+    async function testFullFlow() {
+      const resultEl = document.getElementById('fullFlowResult');
+      resultEl.textContent = '开始完整流程测试...\n\n';
+
+      // 1. OPTIONS
+      resultEl.textContent += '1. 测试 OPTIONS 请求...\n';
+      await testOptions();
+      await new Promise(resolve => setTimeout(resolve, 1000));
+
+      // 2. GET
+      resultEl.textContent += '2. 测试 GET 请求...\n';
+      await testGet();
+      await new Promise(resolve => setTimeout(resolve, 1000));
+
+      // 3. PATCH
+      resultEl.textContent += '3. 测试 PATCH 请求...\n';
+      await testPatch();
+
+      resultEl.textContent += '\n✅ 完整流程测试完成！请查看上方各个测试的结果。';
+    }
+  </script>
+</body>
+
+</html>

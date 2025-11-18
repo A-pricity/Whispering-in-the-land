@@ -1,0 +1,62 @@
+# ============================================
+# Docker构建忽略文件 - 后端
+# ============================================
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+
+# 测试
+.pytest_cache/
+.coverage
+htmlcov/
+*.cover
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 日志
+logs/
+*.log
+
+# 数据库
+*.db
+*.sqlite
+*.sqlite3
+
+# 上传文件
+uploads/
+
+# 备份
+backups/
+
+# Git
+.git/
+.gitignore
+
+# 文档
+*.md
+!README.md
+
+# 环境变量
+.env
+.env.*
+
+# Alembic
+alembic/versions/*.pyc
+
+# 临时文件
+tmp/
+temp/
+*.tmp

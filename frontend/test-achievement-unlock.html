@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成就解锁动画测试</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      padding: 40px;
+      background: #f5f7fa;
+    }
+
+    .test-container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      color: #303133;
+      margin-bottom: 20px;
+    }
+
+    .test-info {
+      background: #ecf5ff;
+      border: 1px solid #b3d8ff;
+      padding: 15px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+      color: #409eff;
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+    }
+
+    .checklist li {
+      padding: 10px;
+      margin: 8px 0;
+      background: #f0f9ff;
+      border-left: 3px solid #67c23a;
+      border-radius: 4px;
+    }
+
+    .checklist li::before {
+      content: "✓ ";
+      color: #67c23a;
+      font-weight: bold;
+      margin-right: 8px;
+    }
+
+    .feature-list {
+      margin-top: 20px;
+    }
+
+    .feature-item {
+      padding: 12px;
+      margin: 10px 0;
+      background: #fff;
+      border: 1px solid #dcdfe6;
+      border-radius: 4px;
+    }
+
+    .feature-title {
+      font-weight: 600;
+      color: #303133;
+      margin-bottom: 5px;
+    }
+
+    .feature-desc {
+      color: #606266;
+      font-size: 14px;
+    }
+
+    .success-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      background: #67c23a;
+      color: white;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-left: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="test-container">
+    <h1>🎉 成就解锁动画组件 - 实现完成 <span class="success-badge">已完成</span></h1>
+
+    <div class="test-info">
+      <strong>📋 任务状态：</strong> 任务 11 - 创建成就解锁动画组件已完成
+    </div>
+
+    <h2>✅ 实现清单</h2>
+    <ul class="checklist">
+      <li>创建 AchievementUnlockAnimation.vue 组件</li>
+      <li>实现解锁动画效果（烟花、滑入、旋转等）</li>
+      <li>显示成就图标、名称、描述、积分</li>
+      <li>添加关闭按钮</li>
+      <li>集成到主应用中（Layout.vue 和 Achievements.vue）</li>
+    </ul>
+
+    <h2>🎨 功能特性</h2>
+    <div class="feature-list">
+      <div class="feature-item">
+        <div class="feature-title">1. 精美的动画效果</div>
+        <div class="feature-desc">
+          • 卡片滑入动画（从下方弹出）<br>
+          • 图标旋转和缩放动画<br>
+          • 光晕脉冲效果<br>
+          • 渐变背景和阴影效果
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-title">2. 完整的信息展示</div>
+        <div class="feature-desc">
+          • 成就图标（支持自定义图标或默认奖杯图标）<br>
+          • 成就名称（金色高亮显示）<br>
+          • 成就描述<br>
+          • 积分奖励（带星星图标）
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-title">3. 用户交互</div>
+        <div class="feature-desc">
+          • "太棒了！"关闭按钮<br>
+          • 点击背景关闭<br>
+          • 平滑的过渡动画
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-title">4. 全局集成</div>
+        <div class="feature-desc">
+          • 在 Layout.vue 中全局集成，所有页面都可以显示<br>
+          • 在 Achievements.vue 中也有独立实例<br>
+          • 通过 Pinia Store 统一管理状态<br>
+          • WebSocket 实时触发解锁动画
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-title">5. 响应式设计</div>
+        <div class="feature-desc">
+          • 全屏遮罩层（带模糊背景）<br>
+          • 自适应卡片大小<br>
+          • 移动端友好
+        </div>
+      </div>
+    </div>
+
+    <h2>🔧 技术实现</h2>
+    <div class="feature-list">
+      <div class="feature-item">
+        <div class="feature-title">组件位置</div>
+        <div class="feature-desc">
+          frontend/src/components/AchievementUnlockAnimation.vue
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-title">集成位置</div>
+        <div class="feature-desc">
+          • frontend/src/components/Layout.vue（全局）<br>
+          • frontend/src/views/Achievements.vue（成就页面）
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-title">状态管理</div>
+        <div class="feature-desc">
+          • frontend/src/stores/achievements.js<br>
+          • showUnlockAnimation: 控制显示/隐藏<br>
+          • currentUnlockedAchievement: 当前解锁的成就数据<br>
+          • closeUnlockAnimation(): 关闭动画方法
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-title">触发机制</div>
+        <div class="feature-desc">
+          �� WebSocket 消息：achievement_unlocked<br>
+          • Store 方法：handleAchievementUnlocked(data)<br>
+          • 自动显示动画和通知
+        </div>
+      </div>
+    </div>
+
+    <h2>📝 使用说明</h2>
+    <div class="feature-list">
+      <div class="feature-item">
+        <div class="feature-title">自动触发</div>
+        <div class="feature-desc">
+          当用户完成成就条件时，后端会通过 WebSocket 发送 achievement_unlocked 消息，<br>
+          前端自动显示解锁动画，无需手动调用。
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-title">手动测试</div>
+        <div class="feature-desc">
+          可以在浏览器控制台中手动触发：<br>
+          <code style="background: #f5f7fa; padding: 4px 8px; border-radius: 3px; display: block; margin-top: 8px;">
+            const store = useAchievementsStore();<br>
+            store.handleAchievementUnlocked({<br>
+            &nbsp;&nbsp;achievement_id: 'test-id',<br>
+            &nbsp;&nbsp;achievement_name: '测试成就',<br>
+            &nbsp;&nbsp;achievement_description: '这是一个测试成就',<br>
+            &nbsp;&nbsp;points: 100<br>
+            });
+          </code>
+        </div>
+      </div>
+    </div>
+
+    <h2>✨ 动画效果说明</h2>
+    <div class="feature-list">
+      <div class="feature-item">
+        <div class="feature-title">cardAppear</div>
+        <div class="feature-desc">卡片从下方弹出，带缩放效果</div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-title">iconBounce</div>
+        <div class="feature-desc">图标旋转并弹跳进入</div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-title">textAppear</div>
+        <div class="feature-desc">文字依次从下方滑入（错开时间）</div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-title">glowPulse</div>
+        <div class="feature-desc">背景光晕脉冲效果</div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-title">iconGlow</div>
+        <div class="feature-desc">图标周围的金色光晕效果</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 30px; padding: 20px; background: #f0f9ff; border-radius: 8px; border: 1px solid #b3d8ff;">
+      <strong style="color: #409eff;">✅ 任务完成确认</strong>
+      <p style="margin: 10px 0 0 0; color: #606266;">
+        所有子任务已完成，组件已创建并成功集成到应用中。<br>
+        成就解锁时会自动显示精美的动画效果。
+      </p>
+    </div>
+  </div>
+</body>
+
+</html>

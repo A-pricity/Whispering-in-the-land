@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>哔哩哔哩 (゜-゜)つロ 干杯~-bilibili</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      background-color: #f6f7f8;
+    }
+
+    .bili-pink {
+      color: #FB7299;
+    }
+
+    .bg-bili-pink {
+      background-color: #FB7299;
+    }
+
+    .bili-blue {
+      color: #00A1D6;
+    }
+
+    .hover-bili-pink:hover {
+      color: #FB7299;
+    }
+
+    .video-card {
+      transition: all 0.3s ease;
+      background: white;
+    }
+
+    .video-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .video-card:hover .video-cover {
+      transform: scale(1.05);
+    }
+
+    .video-cover {
+      transition: transform 0.3s ease;
+    }
+
+    .banner-slide {
+      display: none;
+      animation: fadeIn 0.5s;
+    }
+
+    .banner-slide.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .nav-icon-item {
+      transition: all 0.2s;
+    }
+
+    .nav-icon-item:hover {
+      transform: translateY(-2px);
+    }
+
+    .category-btn {
+      transition: all 0.2s;
+    }
+
+    .category-btn:hover {
+      background-color: #f4f4f4;
+    }
+
+    .category-btn.active {
+      background-color: #FB7299;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 顶部导航栏 -->
+  <header class="bg-white shadow-sm fixed top-0 left-0 right-0 z-50">
+    <!-- 顶部栏 -->
+    <div class="bg-[#f4f4f4] border-b border-gray-200">
+      <div class="max-w-[1440px] mx-auto px-6">
+        <div class="flex items-center justify-between h-10 text-xs">
+          <div class="flex items-center space-x-5 text-gray-600">
+            <a href="#" class="hover-bili-pink flex items-center">
+              <i class="fas fa-home mr-1"></i>首页
+            </a>
+            <a href="#" class="hover-bili-pink">番剧</a>
+            <a href="#" class="hover-bili-pink">直播</a>
+            <a href="#" class="hover-bili-pink">游戏中心</a>
+            <a href="#" class="hover-bili-pink">会员购</a>
+            <a href="#" class="hover-bili-pink">漫画</a>
+            <a href="#" class="hover-bili-pink">赛事</a>
+            <a href="#" class="hover-bili-pink">发布</a>
+          </div>
+          <div class="flex items-center space-x-4 text-gray-600">
+            <a href="#" class="hover-bili-pink">下载客户端</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 主导航栏 -->
+    <div class="max-w-[1440px] mx-auto px-6">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <div class="flex items-center">
+          <a href="#" class="flex items-center">
+            <svg class="w-28 h-10" viewBox="0 0 200 50">
+              <text x="5" y="32" fill="#00A1D6" font-size="28" font-weight="bold" font-family="Arial">bilibili</text>
+            </svg>
+          </a>
+        </div>
+
+        <!-- 搜索框 -->
+        <div class="flex-1 max-w-xl mx-8">
+          <div class="relative">
+            <input type="text" placeholder="主播真会玩 第11期"
+              class="w-full px-4 py-2.5 pr-12 border border-gray-300 rounded-lg focus:border-bili-pink focus:outline-none text-sm bg-gray-50 focus:bg-white">
+            <button class="absolute right-0 top-0 bottom-0 bg-bili-pink text-white px-6 rounded-r-lg hover:opacity-90">
+              <i class="fas fa-search"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 右侧功能区 -->
+        <div class="flex items-center space-x-5">
+          <button class="nav-icon-item flex flex-col items-center text-gray-600 hover-bili-pink">
+            <i class="far fa-user-circle text-2xl"></i>
+            <span class="text-xs mt-0.5">大会员</span>
+          </button>
+          <button class="nav-icon-item flex flex-col items-center text-gray-600 hover-bili-pink relative">
+            <i class="far fa-bell text-2xl"></i>
+            <span class="text-xs mt-0.5">消息</span>
+            <span class="absolute top-0 right-2 w-2 h-2 bg-red-500 rounded-full"></span>
+          </button>
+          <button class="nav-icon-item flex flex-col items-center text-gray-600 hover-bili-pink">
+            <i class="far fa-paper-plane text-2xl"></i>
+            <span class="text-xs mt-0.5">动态</span>
+          </button>
+          <button class="nav-icon-item flex flex-col items-center text-gray-600 hover-bili-pink">
+            <i class="far fa-star text-2xl"></i>
+            <span class="text-xs mt-0.5">收藏</span>
+          </button>
+          <button class="nav-icon-item flex flex-col items-center text-gray-600 hover-bili-pink">
+            <i class="far fa-clock text-2xl"></i>
+            <span class="text-xs mt-0.5">历史</span>
+          </button>
+          <button class="nav-icon-item flex flex-col items-center text-gray-600 hover-bili-pink">
+            <i class="fas fa-video text-2xl"></i>
+            <span class="text-xs mt-0.5">创作中心</span>
+          </button>
+          <button class="bg-bili-pink text-white px-5 py-2 rounded-lg hover:opacity-90 flex items-center text-sm">
+            <i class="fas fa-upload mr-2"></i>投稿
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 二级导航栏 -->
+    <div class="border-t border-gray-100 bg-white">
+      <div class="max-w-[1440px] mx-auto px-6">
+        <div class="flex items-center space-x-6 h-14 overflow-x-auto">
+          <a href="#"
+            class="nav-icon-item flex flex-col items-center justify-center text-gray-700 hover-bili-pink whitespace-nowrap px-2">
+            <div class="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center mb-1">
+              <i class="fas fa-fire text-orange-500 text-lg"></i>
+            </div>
+            <span class="text-xs">动态</span>
+          </a>
+          <a href="#"
+            class="nav-icon-item flex flex-col items-center justify-center text-gray-700 hover-bili-pink whitespace-nowrap px-2">
+            <div class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center mb-1">
+              <i class="fas fa-bolt text-red-500 text-lg"></i>
+            </div>
+            <span class="text-xs">热门</span>
+          </a>
+          <a href="#"
+            class="nav-icon-item flex flex-col items-center justify-center text-gray-700 hover-bili-pink whitespace-nowrap px-2">
+            <div class="w-10 h-10 rounded-full bg-pink-100 flex items-center justify-center mb-1">
+              <i class="fas fa-tv text-pink-500 text-lg"></i>
+            </div>
+            <span class="text-xs">番剧</span>
+          </a>
+          <a href="#"
+            class="nav-icon-item flex flex-col items-center justify-center text-gray-700 hover-bili-pink whitespace-nowrap px-2">
+            <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center mb-1">
+              <i class="fas fa-film text-purple-500 text-lg"></i>
+            </div>
+            <span class="text-xs">电影</span>
+          </a>
+          <a href="#"
+            class="nav-icon-item flex flex-col items-center justify-center text-gray-700 hover-bili-pink whitespace-nowrap px-2">
+            <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center mb-1">
+              <i class="fas fa-broadcast-tower text-blue-500 text-lg"></i>
+            </div>
+            <span class="text-xs">电视剧</span>
+          </a>
+          <a href="#"
+            class="nav-icon-item flex flex-col items-center justify-center text-gray-700 hover-bili-pink whitespace-nowrap px-2">
+            <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center mb-1">
+              <i class="fas fa-book text-green-500 text-lg"></i>
+            </div>
+            <span class="text-xs">纪录片</span>
+          </a>
+          <a href="#"
+            class="nav-icon-item flex flex-col items-center justify-center text-gray-700 hover-bili-pink whitespace-nowrap px-2">
+            <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center mb-1">
+              <i class="fas fa-gamepad text-indigo-500 text-lg"></i>
+            </div>
+            <span class="text-xs">游戏</span>
+          </a>
+          <a href="#"
+            class="nav-icon-item flex flex-col items-center justify-center text-gray-700 hover-bili-pink whitespace-nowrap px-2">
+            <div class="w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center mb-1">
+              <i class="fas fa-music text-yellow-600 text-lg"></i>
+            </div>
+            <span class="text-xs">音乐</span>
+          </a>
+          <a href="#"
+            class="nav-icon-item flex flex-col items-center justify-center text-gray-700 hover-bili-pink whitespace-nowrap px-2">
+            <div class="w-10 h-10 rounded-full bg-cyan-100 flex items-center justify-center mb-1">
+              <i class="fas fa-running text-cyan-500 text-lg"></i>
+            </div>
+            <span class="text-xs">舞蹈</span>
+          </a>
+          <a href="#"
+            class="nav-icon-item flex flex-col items-center justify-center text-gray-700 hover-bili-pink whitespace-nowrap px-2">
+            <div class="w-10 h-10 rounded-full bg-teal-100 flex items-center justify-center mb-1">
+              <i class="fas fa-graduation-cap text-teal-500 text-lg"></i>
+            </div>
+            <span class="text-xs">知识</span>
+          </a>
+          <a href="#"
+            class="nav-icon-item flex flex-col items-center justify-center text-gray-700 hover-bili-pink whitespace-nowrap px-2">
+            <div class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center mb-1">
+              <i class="fas fa-microchip text-gray-600 text-lg"></i>
+            </div>
+            <span class="text-xs">科技</span>
+          </a>
+          <a href="#"
+            class="nav-icon-item flex flex-col items-center justify-center text-gray-700 hover-bili-pink whitespace-nowrap px-2">
+            <div class="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center mb-1">
+              <i class="fas fa-utensils text-amber-600 text-lg"></i>
+            </div>
+            <span class="text-xs">美食</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主内容区 -->
+  <main class="max-w-[1440px] mx-auto px-6 pt-36 pb-12">
+    <div class="flex gap-6">
+      <!-- 左侧主内容区 -->
+      <div class="flex-1">
+        <!-- 轮播图 Banner -->
+        <div class="relative h-[360px] rounded-xl overflow-hidden mb-6 shadow-lg">
+          <!-- 轮播项 1 -->
+          <div class="banner-slide active relative">
+            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1400&h=360&fit=crop" alt="Banner 1"
+              class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent">
+              <div class="absolute bottom-8 left-8 max-w-md">
+                <h2 class="text-white text-3xl font-bold mb-3">相选手演技首播，聊爆S15>>></h2>
+                <p class="text-white/90 text-sm mb-4">精彩赛事内容，不容错过</p>
+                <div class="flex items-center space-x-4 text-white text-sm">
+                  <span><i class="fas fa-play-circle mr-1"></i>30.2万</span>
+                  <span><i class="fas fa-comment mr-1"></i>864</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 轮播项 2 -->
+          <div class="banner-slide relative">
+            <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=1400&h=360&fit=crop" alt="Banner 2"
+              class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent">
+              <div class="absolute bottom-8 left-8 max-w-md">
+                <h2 class="text-white text-3xl font-bold mb-3">哔医：没有人比我更懂成就感</h2>
+                <p class="text-white/90 text-sm mb-4">游戏高光时刻合集</p>
+                <div class="flex items-center space-x-4 text-white text-sm">
+                  <span><i class="fas fa-play-circle mr-1"></i>312万</span>
+                  <span><i class="fas fa-comment mr-1"></i>484</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 轮播项 3 -->
+          <div class="banner-slide relative">
+            <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=1400&h=360&fit=crop" alt="Banner 3"
+              class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent">
+              <div class="absolute bottom-8 left-8 max-w-md">
+                <h2 class="text-white text-3xl font-bold mb-3">《怪兽从没有这样的新手兄弟》</h2>
+                <p class="text-white/90 text-sm mb-4">超燃音乐混剪</p>
+                <div class="flex items-center space-x-4 text-white text-sm">
+                  <span><i class="fas fa-play-circle mr-1"></i>732万</span>
+                  <span><i class="fas fa-comment mr-1"></i>95</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 左右切换按钮 -->
+          <button onclick="prevSlide()"
+            class="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/30 hover:bg-black/50 text-white rounded-full flex items-center justify-center transition">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <button onclick="nextSlide()"
+            class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/30 hover:bg-black/50 text-white rounded-full flex items-center justify-center transition">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+
+          <!-- 轮播指示器 -->
+          <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-2">
+            <button onclick="showSlide(0)"
+              class="indicator w-8 h-1 rounded-full bg-white/50 hover:bg-white transition"></button>
+            <button onclick="showSlide(1)"
+              class="indicator w-8 h-1 rounded-full bg-white/50 hover:bg-white transition"></button>
+            <button onclick="showSlide(2)"
+              class="indicator w-8 h-1 rounded-full bg-white/50 hover:bg-white transition"></button>
+          </div>
+        </div>
+
+        <!-- 分区导航 -->
+        <div class="bg-white rounded-lg p-4 mb-6 shadow-sm">
+          <div class="flex items-center space-x-3 overflow-x-auto">
+            <button class="category-btn active px-5 py-2 rounded-full whitespace-nowrap text-sm font-medium">推荐</button>
+            <button
+              class="category-btn px-5 py-2 rounded-full whitespace-nowrap text-sm font-medium text-gray-700">热门</button>
+            <button
+              class="category-btn px-5 py-2 rounded-full whitespace-nowrap text-sm font-medium text-gray-700">动画</button>
+            <button
+              class="category-btn px-5 py-2 rounded-full whitespace-nowrap text-sm font-medium text-gray-700">音乐</button>
+            <button
+              class="category-btn px-5 py-2 rounded-full whitespace-nowrap text-sm font-medium text-gray-700">舞蹈</button>
+            <button
+              class="category-btn px-5 py-2 rounded-full whitespace-nowrap text-sm font-medium text-gray-700">游戏</button>
+            <button
+              class="category-btn px-5 py-2 rounded-full whitespace-nowrap text-sm font-medium text-gray-700">知识</button>
+            <button
+              class="category-btn px-5 py-2 rounded-full whitespace-nowrap text-sm font-medium text-gray-700">科技</button>
+            <button
+              class="category-btn px-5 py-2 rounded-full whitespace-nowrap text-sm font-medium text-gray-700">美食</button>
+          </div>
+        </div>
+
+        <!-- 视频网格 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- 视频卡片 1 -->
+          <div class="video-card rounded-lg overflow-hidden shadow-sm cursor-pointer">
+            <div class="relative overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=400&h=250&fit=crop" alt="Video"
+                class="video-cover w-full h-48 object-cover">
+              <div class="absolute bottom-2 right-2 bg-black/80 text-white text-xs px-2 py-0.5 rounded">
+                00:23
+              </div>
+              <div class="absolute top-2 left-2 bg-bili-pink text-white text-xs px-2 py-0.5 rounded font-medium">
+                热门
+              </div>
+              <div class="absolute inset-0 bg-black/0 hover:bg-black/10 transition"></div>
+            </div>
+            <div class="p-3">
+              <h3 class="font-medium text-sm mb-2 line-clamp-2 hover-bili-pink leading-snug">
+                【游戏实况】超燃对战时刻！这波操作太秀了
+              </h3>
+              <div class="flex items-center text-gray-500 text-xs mb-2">
+                <i class="fas fa-user-circle mr-1"></i>
+                <span>游戏解说UP主</span>
+              </div>
+              <div class="flex items-center justify-between text-gray-400 text-xs">
+                <span><i class="fas fa-play-circle mr-1"></i>128.5万</span>
+                <span><i class="fas fa-comment mr-1"></i>2.3万</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 视频卡片 2 -->
+          <div class="video-card rounded-lg overflow-hidden shadow-sm cursor-pointer">
+            <div class="relative overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400&h=250&fit=crop" alt="Video"
+                class="video-cover w-full h-48 object-cover">
+              <div class="absolute bottom-2 right-2 bg-black/80 text-white text-xs px-2 py-0.5 rounded">
+                07:22
+              </div>
+              <div class="absolute inset-0 bg-black/0 hover:bg-black/10 transition"></div>
+            </div>
+            <div class="p-3">
+              <h3 class="font-medium text-sm mb-2 line-clamp-2 hover-bili-pink leading-snug">
+                《怪兽从没有这样的新手兄弟》
+              </h3>
+              <div class="flex items-center text-gray-500 text-xs mb-2">
+                <i class="fas fa-user-circle mr-1"></i>
+                <span>音乐区UP主</span>
+              </div>
+              <div class="flex items-center justify-between text-gray-400 text-xs">
+                <span><i class="fas fa-play-circle mr-1"></i>39.7万</span>
+                <span><i class="fas fa-comment mr-1"></i>516</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 视频卡片 3 -->
+          <div class="video-card rounded-lg overflow-hidden shadow-sm cursor-pointer">
+            <div class="relative overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&h=250&fit=crop" alt="Video"
+                class="video-cover w-full h-48 object-cover">
+              <div class="absolute bottom-2 right-2 bg-black/80 text-white text-xs px-2 py-0.5 rounded">
+                03:47
+              </div>
+              <div class="absolute inset-0 bg-black/0 hover:bg-black/10 transition"></div>
+            </div>
+            <div class="p-3">
+              <h3 class="font-medium text-sm mb-2 line-clamp-2 hover-bili-pink leading-snug">
+                突然英雄千万，健康英雄你的新手兄弟？
+              </h3>
+              <div class="flex items-center text-gray-500 text-xs mb-2">
+                <i class="fas fa-user-circle mr-1"></i>
+                <span>动画剪辑师</span>
+              </div>
+              <div class="flex items-center justify-between text-gray-400 text-xs">
+                <span><i class="fas fa-play-circle mr-1"></i>47.8万</span>
+                <span><i class="fas fa-comment mr-1"></i>2066</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 视频卡片 4 -->
+          <div class="video-card rounded-lg overflow-hidden shadow-sm cursor-pointer">
+            <div class="relative overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=400&h=250&fit=crop" alt="Video"
+                class="video-cover w-full h-48 object-cover">
+              <div class="absolute bottom-2 right-2 bg-black/80 text-white text-xs px-2 py-0.5 rounded">
+                14:25
+              </div>
+              <div class="absolute inset-0 bg-black/0 hover:bg-black/10 transition"></div>
+            </div>
+            <div class="p-3">
+              <h3 class="font-medium text-sm mb-2 line-clamp-2 hover-bili-pink leading-snug">
+                【动物观察室】是小狗都想玩！
+              </h3>
+              <div class="flex items-center text-gray-500 text-xs mb-2">
+                <i class="fas fa-user-circle mr-1"></i>
+                <span>科技数码区</span>
+              </div>
+              <div class="flex items-center justify-between text-gray-400 text-xs">
+                <span><i class="fas fa-play-circle mr-1"></i>312万</span>
+                <span><i class="fas fa-comment mr-1"></i>484</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 视频卡片 5 -->
+          <div class="video-card rounded-lg overflow-hidden shadow-sm cursor-pointer">
+            <div class="relative overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&h=250&fit=crop" alt="Video"
+                class="video-cover w-full h-48 object-cover">
+              <div class="absolute bottom-2 right-2 bg-black/80 text-white text-xs px-2 py-0.5 rounded">
+                01:54
+              </div>
+              <div class="absolute inset-0 bg-black/0 hover:bg-black/10 transition"></div>
+            </div>
+            <div class="p-3">
+              <h3 class="font-medium text-sm mb-2 line-clamp-2 hover-bili-pink leading-snug">
+                老小区居然藏着这样的美食！
+              </h3>
+              <div class="flex items-center text-gray-500 text-xs mb-2">
+                <i class="fas fa-user-circle mr-1"></i>
+                <span>美食UP主</span>
+              </div>
+              <div class="flex items-center justify-between text-gray-400 text-xs">
+                <span><i class="fas fa-play-circle mr-1"></i>45.7万</span>
+                <span><i class="fas fa-comment mr-1"></i>340</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 视频卡片 6 -->
+          <div class="video-card rounded-lg overflow-hidden shadow-sm cursor-pointer">
+            <div class="relative overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=400&h=250&fit=crop" alt="Video"
+                class="video-cover w-full h-48 object-cover">
+              <div class="absolute bottom-2 right-2 bg-black/80 text-white text-xs px-2 py-0.5 rounded">
+                30:34
+              </div>
+              <div class="absolute inset-0 bg-black/0 hover:bg-black/10 transition"></div>
+            </div>
+            <div class="p-3">
+              <h3 class="font-medium text-sm mb-2 line-clamp-2 hover-bili-pink leading-snug">
+                【研究生本木】想不到竟然是这样！
+              </h3>
+              <div class="flex items-center text-gray-500 text-xs mb-2">
+                <i class="fas fa-user-circle mr-1"></i>
+                <span>旅行博主</span>
+              </div>
+              <div class="flex items-center justify-between text-gray-400 text-xs">
+                <span><i class="fas fa-play-circle mr-1"></i>77.2万</span>
+                <span><i class="fas fa-comment mr-1"></i>95</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 视频卡片 7 -->
+          <div class="video-card rounded-lg overflow-hidden shadow-sm cursor-pointer">
+            <div class="relative overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&h=250&fit=crop" alt="Video"
+                class="video-cover w-full h-48 object-cover">
+              <div class="absolute bottom-2 right-2 bg-black/80 text-white text-xs px-2 py-0.5 rounded">
+                04:43
+              </div>
+              <div class="absolute inset-0 bg-black/0 hover:bg-black/10 transition"></div>
+            </div>
+            <div class="p-3">
+              <h3 class="font-medium text-sm mb-2 line-clamp-2 hover-bili-pink leading-snug">
+                (K神之王 AIR (Day Version)) 陈奕迅 Eason Chan with The Herit...
+              </h3>
+              <div class="flex items-center text-gray-500 text-xs mb-2">
+                <i class="fas fa-user-circle mr-1"></i>
+                <span>健身教练</span>
+              </div>
+              <div class="flex items-center justify-between text-gray-400 text-xs">
+                <span><i class="fas fa-play-circle mr-1"></i>187万</span>
+                <span><i class="fas fa-comment mr-1"></i>1710</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 视频卡片 8 -->
+          <div class="video-card rounded-lg overflow-hidden shadow-sm cursor-pointer">
+            <div class="relative overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=400&h=250&fit=crop" alt="Video"
+                class="video-cover w-full h-48 object-cover">
+              <div class="absolute bottom-2 right-2 bg-black/80 text-white text-xs px-2 py-0.5 rounded">
+                39:25
+              </div>
+              <div class="absolute inset-0 bg-black/0 hover:bg-black/10 transition"></div>
+            </div>
+            <div class="p-3">
+              <h3 class="font-medium text-sm mb-2 line-clamp-2 hover-bili-pink leading-snug">
+                15分钟快速ARVR！【现实Transform】
+              </h3>
+              <div class="flex items-center text-gray-500 text-xs mb-2">
+                <i class="fas fa-user-circle mr-1"></i>
+                <span>影视解说</span>
+              </div>
+              <div class="flex items-center justify-between text-gray-400 text-xs">
+                <span><i class="fas fa-play-circle mr-1"></i>5.1万</span>
+                <span><i class="fas fa-comment mr-1"></i>22</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧边栏 -->
+      <aside class="w-80 hidden xl:block space-y-4">
+        <!-- 排行榜 -->
+        <div class="bg-white rounded-lg p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-bold text-base">热门排行</h3>
+            <i class="fas fa-fire bili-pink"></i>
+          </div>
+          <div class="space-y-3">
+            <div class="flex items-start space-x-3 cursor-pointer hover:bg-gray-50 p-2 rounded transition">
+              <span class="text-bili-pink font-bold text-base flex-shrink-0 w-5">1</span>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-medium line-clamp-2 hover-bili-pink leading-snug mb-1">
+                  【震撼】年度最佳动画盘点
+                </p>
+                <p class="text-xs text-gray-400">
+                  <i class="fas fa-play-circle mr-1"></i>589万
+                </p>
+              </div>
+            </div>
+            <div class="flex items-start space-x-3 cursor-pointer hover:bg-gray-50 p-2 rounded transition">
+              <span class="text-bili-pink font-bold text-base flex-shrink-0 w-5">2</span>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-medium line-clamp-2 hover-bili-pink leading-snug mb-1">
+                  游戏高光时刻合集
+                </p>
+                <p class="text-xs text-gray-400">
+                  <i class="fas fa-play-circle mr-1"></i>456万
+                </p>
+              </div>
+            </div>
+            <div class="flex items-start space-x-3 cursor-pointer hover:bg-gray-50 p-2 rounded transition">
+              <span class="text-gray-400 font-bold text-base flex-shrink-0 w-5">3</span>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-medium line-clamp-2 hover-bili-pink leading-snug mb-1">
+                  超燃音乐混剪
+                </p>
+                <p class="text-xs text-gray-400">
+                  <i class="fas fa-play-circle mr-1"></i>398万
+                </p>
+              </div>
+            </div>
+            <div class="flex items-start space-x-3 cursor-pointer hover:bg-gray-50 p-2 rounded transition">
+              <span class="text-gray-400 font-bold text-base flex-shrink-0 w-5">4</span>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-medium line-clamp-2 hover-bili-pink leading-snug mb-1">
+                  美食制作教程
+                </p>
+                <p class="text-xs text-gray-400">
+                  <i class="fas fa-play-circle mr-1"></i>325万
+                </p>
+              </div>
+            </div>
+            <div class="flex items-start space-x-3 cursor-pointer hover:bg-gray-50 p-2 rounded transition">
+              <span class="text-gray-400 font-bold text-base flex-shrink-0 w-5">5</span>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-medium line-clamp-2 hover-bili-pink leading-snug mb-1">
+                  科技新品开箱
+                </p>
+                <p class="text-xs text-gray-400">
+                  <i class="fas fa-play-circle mr-1"></i>287万
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 直播推荐 -->
+        <div class="bg-white rounded-lg p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-bold text-base">直播推荐</h3>
+            <i class="fas fa-video bili-pink"></i>
+          </div>
+          <div class="space-y-3">
+            <div class="cursor-pointer hover:bg-gray-50 p-2 rounded transition">
+              <div class="relative rounded overflow-hidden mb-2">
+                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=300&h=150&fit=crop" alt="Live"
+                  class="w-full h-32 object-cover">
+                <div
+                  class="absolute top-2 left-2 bg-bili-pink text-white text-xs px-2 py-0.5 rounded flex items-center">
+                  <i class="fas fa-circle text-xs mr-1 animate-pulse"></i>直播中
+                </div>
+              </div>
+              <p class="text-sm font-medium line-clamp-1 hover-bili-pink mb-1">
+                【游戏直播】巅峰对决
+              </p>
+              <div class="flex items-center justify-between text-xs text-gray-400">
+                <span class="flex items-center">
+                  <i class="fas fa-user-circle mr-1"></i>游戏主播
+                </span>
+                <span class="text-bili-pink font-medium">
+                  <i class="fas fa-eye mr-1"></i>12.5万
+                </span>
+              </div>
+            </div>
+            <div class="cursor-pointer hover:bg-gray-50 p-2 rounded transition">
+              <div class="relative rounded overflow-hidden mb-2">
+                <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=300&h=150&fit=crop" alt="Live"
+                  class="w-full h-32 object-cover">
+                <div
+                  class="absolute top-2 left-2 bg-bili-pink text-white text-xs px-2 py-0.5 rounded flex items-center">
+                  <i class="fas fa-circle text-xs mr-1 animate-pulse"></i>直播中
+                </div>
+              </div>
+              <p class="text-sm font-medium line-clamp-1 hover-bili-pink mb-1">
+                【音乐直播】唱歌时间
+              </p>
+              <div class="flex items-center justify-between text-xs text-gray-400">
+                <span class="flex items-center">
+                  <i class="fas fa-user-circle mr-1"></i>音乐主播
+                </span>
+                <span class="text-bili-pink font-medium">
+                  <i class="fas fa-eye mr-1"></i>8.3万
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- 底部 -->
+  <footer class="bg-white mt-12 py-8 border-t">
+    <div class="max-w-[1440px] mx-auto px-6 text-center text-gray-500 text-sm">
+      <p>© 2024 bilibili 风格演示页面 - 仅供学习参考</p>
+    </div>
+  </footer>
+
+  <script>
+    // 轮播图功能
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.banner-slide');
+    const indicators = document.querySelectorAll('.indicator');
+
+    function showSlide(index) {
+      slides.forEach(slide => slide.classList.remove('active'));
+      indicators.forEach(ind => ind.classList.remove('bg-white'));
+      indicators.forEach(ind => ind.classList.add('bg-white/50'));
+
+      slides[index].classList.add('active');
+      indicators[index].classList.remove('bg-white/50');
+      indicators[index].classList.add('bg-white');
+      currentSlide = index;
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    // 自动轮播
+    let autoPlay = setInterval(nextSlide, 5000);
+
+    // 鼠标悬停时暂停自动轮播
+    document.querySelector('.banner-slide').parentElement.addEventListener('mouseenter', () => {
+      clearInterval(autoPlay);
+    });
+
+    document.querySelector('.banner-slide').parentElement.addEventListener('mouseleave', () => {
+      autoPlay = setInterval(nextSlide, 5000);
+    });
+
+    // 初始化第一个指示器
+    showSlide(0);
+
+    // 分区按钮切换
+    document.querySelectorAll('.category-btn').forEach(btn => {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.category-btn').forEach(b => {
+          b.classList.remove('active');
+          b.classList.add('text-gray-700');
+        });
+        this.classList.add('active');
+        this.classList.remove('text-gray-700');
+      });
+    });
+  </script>
+</body>
+
+</html>

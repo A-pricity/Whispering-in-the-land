@@ -1,0 +1,104 @@
+/* 页面布局统一样式 */
+
+/* 通用页面容器 */
+.page-container {
+  padding: 16px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* 宽页面容器 */
+.page-container-wide {
+  padding: 16px 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* 全宽页面容器 */
+.page-container-full {
+  padding: 16px 20px;
+  width: 100%;
+}
+
+/* 卡片间距 */
+.card-spacing {
+  margin-bottom: 16px;
+}
+
+.card-spacing-lg {
+  margin-bottom: 20px;
+}
+
+/* 区块间距 */
+.section-spacing {
+  margin-top: 16px;
+}
+
+.section-spacing-lg {
+  margin-top: 20px;
+}
+
+/* 网格布局 */
+.grid-layout {
+  display: grid;
+  gap: 16px;
+}
+
+.grid-layout-sm {
+  display: grid;
+  gap: 12px;
+}
+
+.grid-layout-lg {
+  display: grid;
+  gap: 20px;
+}
+
+/* 响应式间距 */
+@media (max-width: 768px) {
+  .page-container,
+  .page-container-wide,
+  .page-container-full {
+    padding: 12px 16px;
+  }
+  
+  .card-spacing {
+    margin-bottom: 12px;
+  }
+  
+  .section-spacing {
+    margin-top: 12px;
+  }
+  
+  .grid-layout {
+    gap: 12px;
+  }
+}
+
+/* 页面头部 */
+.page-header {
+  margin-bottom: 16px;
+}
+
+.page-header h1,
+.page-header h2 {
+  margin: 0 0 8px 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: #303133;
+}
+
+.page-header .subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: #909399;
+}
+
+/* 内容区域 */
+.content-section {
+  margin-bottom: 16px;
+}
+
+.content-section:last-child {
+  margin-bottom: 0;
+}

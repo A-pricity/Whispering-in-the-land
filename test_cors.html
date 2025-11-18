@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CORS 测试</title>
+</head>
+
+<body>
+  <h1>CORS 预检请求测试</h1>
+  <button onclick="testCORS()">测试 OPTIONS 请求</button>
+  <pre id="result"></pre>
+
+  <script>
+    async function testCORS() {
+      const resultEl = document.getElementById('result');
+      resultEl.textContent = '正在测试...';
+
+      try {
+        // 这会触发 CORS 预检请求
+        const response = await fetch('http://localhost:8000/api/v1/syllabi/0374c4c5-ef49-4c1c-a5fc-f149d67f403b', {
+          method: 'GET',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer test-token'
+          }
+        });
+
+        resultEl.textContent = `状态码: ${response.status}\n`;
+        resultEl.textContent += `状态文本: ${response.statusText}\n\n`;
+        resultEl.textContent += '响应头:\n';
+
+        for (let [key, value] of response.headers.entries()) {
+          resultEl.textContent += `${key}: ${value}\n`;
+        }
+
+        const data = await response.json();
+        resultEl.textContent += '\n响应体:\n' + JSON.stringify(data, null, 2);
+      } catch (error) {
+        resultEl.textContent = `错误: ${error.message}\n${error.stack}`;
+      }
+    }
+  </script>
+</body>
+
+</html>

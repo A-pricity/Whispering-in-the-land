@@ -1,0 +1,326 @@
+:root {
+  /* 字体系统 - 添加更多回退字体以确保跨浏览器兼容性 */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* 响应式字体大小 */
+  --font-size-xs: 0.75rem;    /* 12px */
+  --font-size-sm: 0.875rem;   /* 14px */
+  --font-size-base: 1rem;     /* 16px */
+  --font-size-lg: 1.125rem;   /* 18px */
+  --font-size-xl: 1.25rem;    /* 20px */
+  --font-size-2xl: 1.5rem;    /* 24px */
+  --font-size-3xl: 1.875rem;  /* 30px */
+  --font-size-4xl: 2.25rem;   /* 36px */
+
+  /* 响应式间距 */
+  --spacing-xs: 0.25rem;   /* 4px */
+  --spacing-sm: 0.5rem;    /* 8px */
+  --spacing-md: 1rem;      /* 16px */
+  --spacing-lg: 1.5rem;    /* 24px */
+  --spacing-xl: 2rem;      /* 32px */
+  --spacing-2xl: 3rem;     /* 48px */
+  --spacing-3xl: 4rem;     /* 64px */
+
+  /* 响应式断点 */
+  --breakpoint-mobile: 320px;
+  --breakpoint-tablet: 768px;
+  --breakpoint-desktop: 1024px;
+  --breakpoint-wide: 1440px;
+
+  /* 容器最大宽度 */
+  --container-max-width: 1400px;
+  --container-padding: var(--spacing-md);
+
+  /* 网格系统 */
+  --grid-gap: var(--spacing-md);
+  --grid-columns-mobile: 1;
+  --grid-columns-tablet: 2;
+  --grid-columns-desktop: 3;
+  --grid-columns-wide: 4;
+
+  /* 触摸目标最小尺寸 */
+  --touch-target-min: 44px;
+
+  /* 改进的颜色方案支持 */
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  /* 字体渲染优化 - 添加更多浏览器前缀 */
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -ms-text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  /* 添加更多浏览器前缀的过渡效果 */
+  -webkit-transition: border-color 0.25s ease;
+  -moz-transition: border-color 0.25s ease;
+  -ms-transition: border-color 0.25s ease;
+  -o-transition: border-color 0.25s ease;
+  transition: border-color 0.25s ease;
+  min-height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
+  /* 确保按钮在所有浏览器中正确显示 */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  /* 改进的焦点样式，兼容更多浏览器 */
+  outline: 2px solid #646cff;
+  outline-offset: 2px;
+}
+/* 为旧版浏览器添加焦点样式回退 */
+button:focus {
+  outline: 2px solid #646cff;
+  outline-offset: 2px;
+}
+
+.card {
+  padding: 2em;
+}
+
+#app {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: var(--container-padding);
+  text-align: center;
+}
+
+/* 响应式字体大小 */
+@media (max-width: 767px) {
+  :root {
+    --font-size-base: 0.875rem;  /* 14px on mobile */
+    --font-size-lg: 1rem;        /* 16px on mobile */
+    --font-size-xl: 1.125rem;    /* 18px on mobile */
+    --font-size-2xl: 1.25rem;    /* 20px on mobile */
+    --font-size-3xl: 1.5rem;     /* 24px on mobile */
+    --font-size-4xl: 1.875rem;   /* 30px on mobile */
+    --container-padding: var(--spacing-sm);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root {
+    --container-padding: var(--spacing-md);
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --container-padding: var(--spacing-lg);
+  }
+}
+
+/* 响应式网格系统 - 添加浏览器前缀和回退 */
+.responsive-grid {
+  display: -ms-grid;
+  display: grid;
+  gap: var(--grid-gap);
+  /* 为不支持CSS变量的浏览器提供回退 */
+  grid-template-columns: 1fr;
+  grid-template-columns: repeat(var(--grid-columns-mobile), 1fr);
+  /* 为不支持gap的浏览器添加margin回退 */
+  margin: calc(var(--grid-gap) * -0.5);
+}
+
+.responsive-grid > * {
+  /* 为不支持gap的浏览器添加margin */
+  margin: calc(var(--grid-gap) * 0.5);
+}
+
+/* 支持gap的浏览器重置margin */
+@supports (gap: 1rem) {
+  .responsive-grid {
+    margin: 0;
+  }
+  .responsive-grid > * {
+    margin: 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .responsive-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(var(--grid-columns-tablet), 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .responsive-grid {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(var(--grid-columns-desktop), 1fr);
+  }
+}
+
+@media (min-width: 1440px) {
+  .responsive-grid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(var(--grid-columns-wide), 1fr);
+  }
+}
+
+/* 自适应网格系统 - 添加浏览器兼容性 */
+.auto-grid {
+  display: -ms-grid;
+  display: grid;
+  gap: var(--grid-gap);
+  /* 为不支持auto-fit的浏览器提供回退 */
+  grid-template-columns: 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  /* 为不支持gap的浏览器添加margin回退 */
+  margin: calc(var(--grid-gap) * -0.5);
+}
+
+.auto-grid > * {
+  /* 为不支持gap的浏览器添加margin */
+  margin: calc(var(--grid-gap) * 0.5);
+}
+
+/* 支持gap的浏览器重置margin */
+@supports (gap: 1rem) {
+  .auto-grid {
+    margin: 0;
+  }
+  .auto-grid > * {
+    margin: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .auto-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .auto-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .auto-grid {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+}
+
+/* 卡片网格系统 */
+.card-grid {
+  display: grid;
+  gap: var(--spacing-md);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1440px) {
+  .card-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* 列表网格系统 */
+.list-grid {
+  display: grid;
+  gap: var(--spacing-sm);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .list-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .list-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* 响应式容器 */
+.container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+}
+
+/* 触摸目标优化 */
+.touch-target {
+  min-height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
+}
+
+@media (max-width: 767px) {
+  .touch-target {
+    padding: var(--spacing-sm);
+    margin: var(--spacing-xs);
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
